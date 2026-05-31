@@ -1,0 +1,77 @@
+﻿@model TanwirWebsite.Models.Testimonial
+@{
+    ViewData["Title"] = "تعديل رأي العميل";
+}
+
+<div class="admin-form-card">
+    <h5 style="margin-bottom:25px; color:#333;">
+        <i class="fas fa-edit" style="color:#f37242;"></i> تعديل رأي العميل
+    </h5>
+
+    <!-- معاينة الصورة -->
+    <div style="text-align:center; margin-bottom:20px;">
+        <img id="avatarPreview" src="@Model.AvatarUrl"
+             width="80" height="80"
+             style="border-radius:50%; object-fit:cover;
+        border:3px solid #3c4ca3;">
+    </div>
+
+    <form method="post" action="/Dashboard/EditTestimonial">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@Model.Id">
+        <input type="hidden" name="CreatedAt" value="@Model.CreatedAt">
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>اسم العميل *</label>
+                <input type="text" name="ClientName"
+                       class="form-control-admin"
+                       value="@Model.ClientName" required>
+            </div>
+            <div class="form-group-admin">
+                <label>المسمى الوظيفي</label>
+                <input type="text" name="ClientTitle"
+                       class="form-control-admin"
+                       value="@Model.ClientTitle">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>الرأي (عربي) *</label>
+                <textarea name="QuoteAr" class="form-control-admin"
+                          rows="4" required>@Model.QuoteAr</textarea>
+            </div>
+            <div class="form-group-admin">
+                <label>الرأي (إنجليزي)</label>
+                <textarea name="QuoteEn" class="form-control-admin"
+                          rows="4">@Model.QuoteEn</textarea>
+            </div>
+        </div>
+
+        <div class="form-group-admin">
+            <label>رابط الصورة</label>
+            <input type="text" name="AvatarUrl"
+                   class="form-control-admin"
+                   value="@Model.AvatarUrl"
+                   oninput="document.getElementById('avatarPreview').src=this.value">
+        </div>
+
+        <div class="form-group-admin">
+            <label>
+                <input type="checkbox" name="IsActive" value="true"
+                @(Model.IsActive ? "checked" : "")>
+                &nbsp; إظهار هذا الرأي في الموقع
+            </label>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn-admin btn-primary-admin">
+                <i class="fas fa-save"></i> حفظ التعديلات
+            </button>
+            <a href="/Dashboard/Testimonials" class="btn-admin btn-danger">
+                <i class="fas fa-times"></i> إلغاء
+            </a>
+        </div>
+    </form>
+</div>

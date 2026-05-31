@@ -1,0 +1,71 @@
+﻿@model TanwirWebsite.Models.Testimonial
+@{
+    ViewData["Title"] = "إضافة رأي عميل";
+}
+
+<div class="admin-form-card">
+    <h5 style="margin-bottom:25px; color:#333;">
+        <i class="fas fa-plus" style="color:#f37242;"></i> إضافة رأي عميل جديد
+    </h5>
+
+    <form method="post" action="/Dashboard/CreateTestimonial">
+        @Html.AntiForgeryToken()
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>اسم العميل *</label>
+                <input type="text" name="ClientName"
+                       class="form-control-admin"
+                       placeholder="مثال: أحمد محمد" required>
+            </div>
+            <div class="form-group-admin">
+                <label>المسمى الوظيفي</label>
+                <input type="text" name="ClientTitle"
+                       class="form-control-admin"
+                       placeholder="مثال: رجل أعمال">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>الرأي (عربي) *</label>
+                <textarea name="QuoteAr" class="form-control-admin"
+                          rows="4"
+                          placeholder="اكتب رأي العميل بالعربية..." required></textarea>
+            </div>
+            <div class="form-group-admin">
+                <label>الرأي (إنجليزي)</label>
+                <textarea name="QuoteEn" class="form-control-admin"
+                          rows="4"
+                          placeholder="Write client review in English..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-group-admin">
+            <label>رابط صورة العميل</label>
+            <input type="text" name="AvatarUrl"
+                   class="form-control-admin"
+                   placeholder="https://example.com/photo.jpg">
+            <small style="color:#888; margin-top:5px; display:block;">
+                يمكنك استخدام: https://i.pravatar.cc/150?img=1
+                (غيّر الرقم من 1 إلى 70)
+            </small>
+        </div>
+
+        <div class="form-group-admin">
+            <label>
+                <input type="checkbox" name="IsActive" value="true" checked>
+                &nbsp; إظهار هذا الرأي في الموقع
+            </label>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:10px;">
+            <button type="submit" class="btn-admin btn-primary-admin">
+                <i class="fas fa-save"></i> حفظ
+            </button>
+            <a href="/Dashboard/Testimonials" class="btn-admin btn-danger">
+                <i class="fas fa-times"></i> إلغاء
+            </a>
+        </div>
+    </form>
+</div>

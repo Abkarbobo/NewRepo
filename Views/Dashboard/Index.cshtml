@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "لوحة التحكم";
+    Layout = "_AdminLayout";
+
+}
+
+<!-- إحصائيات -->
+<div class="stat-cards">
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="fas fa-envelope"></i>
+        </div>
+        <div class="stat-info">
+            <h3>@ViewBag.MessagesCount</h3>
+            <p>إجمالي الرسائل</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="stat-info">
+            <h3>@ViewBag.NewMessages</h3>
+            <p>رسائل جديدة</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fas fa-concierge-bell"></i>
+        </div>
+        <div class="stat-info">
+            <h3>@ViewBag.ServicesCount</h3>
+            <p>الخدمات</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple">
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="stat-info">
+            <h3>@ViewBag.TestimonialsCount</h3>
+            <p>آراء العملاء</p>
+        </div>
+    </div>
+</div>
+
+<!-- روابط سريعة -->
+<div class="admin-table-card">
+    <div class="table-header">
+        <h5>روابط سريعة</h5>
+    </div>
+    <div style="padding: 20px; display: flex; gap: 15px; flex-wrap: wrap;">
+        <a href="/Admin/Dashboard/Messages" class="btn-admin btn-primary-admin">
+            <i class="fas fa-envelope"></i> عرض الرسائل
+        </a>
+        <a href="/Admin/Dashboard/Services" class="btn-admin btn-success">
+            <i class="fas fa-concierge-bell"></i> إدارة الخدمات
+        </a>
+        <a href="/Admin/Dashboard/Testimonials" class="btn-admin btn-primary-admin">
+            <i class="fas fa-star"></i> آراء العملاء
+        </a>
+        <a href="/Admin/Dashboard/Settings" class="btn-admin btn-success">
+            <i class="fas fa-cog"></i> الإعدادات
+        </a>
+    </div>
+</div>

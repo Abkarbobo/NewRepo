@@ -1,0 +1,73 @@
+﻿@model List<TanwirWebsite.Models.SiteSetting>
+@{
+    ViewData["Title"] = "إعدادات الموقع";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i> @TempData["Success"]
+    </div>
+}
+
+<div class="admin-form-card">
+    <h5 style="margin-bottom:25px; color:#333;">
+        <i class="fas fa-cog" style="color:#f37242;"></i> إعدادات الموقع
+    </h5>
+
+    <form method="post" action="/Dashboard/SaveSettings">
+        @Html.AntiForgeryToken()
+
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            <input type="hidden" name="settings[@i].Id" value="@Model[i].Id">
+            <input type="hidden" name="settings[@i].Key" value="@Model[i].Key">
+
+            <div class="form-group-admin">
+                <label>
+                    @switch (Model[i].Key)
+                    {
+                        case "phone1":
+                            <i class="fas fa-phone" style="color:#3c4ca3;"></i>
+                            @: رقم الهاتف الأول
+                            break;
+                        case "phone2":
+                            <i class="fas fa-phone" style="color:#3c4ca3;"></i>
+                            @: رقم الهاتف الثاني
+                            break;
+                        case "phone3":
+                            <i class="fas fa-phone" style="color:#3c4ca3;"></i>
+                            @: رقم الهاتف الثالث
+                            break;
+                        case "email":
+                            <i class="fas fa-envelope" style="color:#f37242;"></i>
+                            @: البريد الإلكتروني
+                            break;
+                        case "address_ar":
+                            <i class="fas fa-map-marker-alt" style="color:#dc2626;"></i>
+                            @: العنوان (عربي)
+                            break;
+                        case "address_en":
+                            <i class="fas fa-map-marker-alt" style="color:#dc2626;"></i>
+                            @: العنوان (إنجليزي)
+                            break;
+                        default:
+                            @Model[i].Description
+                            break;
+                    }
+                </label>
+                <input type="text"
+                       name="settings[@i].Value"
+                       value="@Model[i].Value"
+                       class="form-control-admin"
+                       placeholder="@Model[i].Description">
+            </div>
+        }
+
+        <div style="margin-top:20px;">
+            <button type="submit" class="btn-admin btn-primary-admin">
+                <i class="fas fa-save"></i> حفظ جميع الإعدادات
+            </button>
+        </div>
+    </form>
+</div>

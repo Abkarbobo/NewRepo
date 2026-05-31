@@ -1,0 +1,1510 @@
+﻿@model TanwirWebsite.Models.HomeViewModel
+@{
+    ViewData["Title"] = "الرئيسية";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- تحسينات SEO -->
+    <meta name="description" content="مكتب تنوير للسفر والسياحة ومتابعة المعاملات في العين - خدمات التأشيرات، تخليص المعاملات الحكومية، وحجز الطيران. شريككم الاستراتيجي في الإمارات.">
+    <meta name="keywords" content="تنوير, سفر, سياحة, تأشيرات, تخليص معاملات, العين, الإمارات, visa, typing, PRO services">
+    <meta name="author" content="Tanwir Travel & Tourism">
+
+    <title>مكتب تنوير للسفر والسياحة | خدمات متكاملة</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+            /* =========================================
+                       1. CSS VARIABLES & CONFIG
+                       ========================================= */
+            :root {
+                --primary-color: #3c4ca3;
+                --primary-dark: #2a3a8a;
+                --accent-color: #f37242;
+                --text-color: #333333;
+                --bg-color: #ffffff;
+                --section-bg: #f9fbfd;
+                --header-bg: #ffffff;
+                --header-text: #060b08;
+                --footer-bg: #060b08;
+                --footer-text: #bbbbbb;
+                --card-bg: #ffffff;
+                --border-color: #dddddd;
+                --shadow: 0 10px 30px rgba(0,0,0,0.05);
+                --header-height: 80px;
+                --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+                --whatsapp-color: #25d366;
+            }
+
+            /* Dark Mode */
+            [data-theme="dark"] {
+                --primary-color: #5a6ad1;
+                --accent-color: #ff8c5a;
+                --text-color: #e0e0e0;
+                --bg-color: #121212;
+                --section-bg: #1e1e1e;
+                --header-bg: #1a1a1a;
+                --header-text: #ffffff;
+                --footer-bg: #050505;
+                --card-bg: #252525;
+                --border-color: #333333;
+                --shadow: 0 10px 30px rgba(0,0,0,0.3);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: 'Tajawal', sans-serif;
+                color: var(--text-color);
+                background-color: var(--bg-color);
+                transition: background-color 0.3s, color 0.3s;
+                overflow-x: hidden;
+                padding-bottom: 60px; /* مسافة للزر العائم */
+            }
+
+                body.lang-en {
+                    font-family: 'Poppins', sans-serif;
+                }
+
+            /* Scrollbar */
+            ::-webkit-scrollbar {
+                width: 10px;
+            }
+
+            ::-webkit-scrollbar-track {
+                background: var(--section-bg);
+            }
+
+            ::-webkit-scrollbar-thumb {
+                background: var(--primary-color);
+                border-radius: 5px;
+            }
+
+                ::-webkit-scrollbar-thumb:hover {
+                    background: var(--accent-color);
+                }
+
+            /* =========================================
+                       2. UTILITIES & COMPONENTS
+                       ========================================= */
+            .container {
+                width: 100%;
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .reveal {
+                opacity: 0;
+                transform: translateY(50px);
+                transition: all 0.8s ease-out;
+            }
+
+                .reveal.active {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+            .section-title {
+                font-size: 2.5rem;
+                font-weight: 800;
+                margin-bottom: 1rem;
+                position: relative;
+                display: inline-block;
+                color: var(--text-color);
+            }
+
+            .section-subtitle {
+                color: var(--accent-color);
+                font-weight: bold;
+                letter-spacing: 1px;
+                margin-bottom: 10px;
+                display: block;
+            }
+
+            .btn-main {
+                padding: 1rem 2.5rem;
+                font-size: 1.1rem;
+                border-radius: 50px;
+                cursor: pointer;
+                transition: var(--transition);
+                display: inline-block;
+                text-decoration: none;
+                font-weight: bold;
+                border: 2px solid var(--accent-color);
+            }
+
+            .btn-primary {
+                background-color: var(--accent-color); /* إصلاح لون الزر */
+                color: #fff;
+                border-color: var(--accent-color);
+                box-shadow: 0 10px 20px rgba(243, 114, 66, 0.3);
+            }
+
+                .btn-primary:hover {
+                    transform: translateY(-5px);
+                    background-color: transparent;
+                    color: var(--accent-color);
+                }
+
+            /* =========================================
+                       3. CAROUSEL & HEADER
+                       ========================================= */
+            #home {
+                position: relative;
+                height: 100vh;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+            }
+
+            .carousel-slide {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                opacity: 0;
+                transition: opacity 1s ease-in-out;
+                z-index: 1;
+            }
+
+                .carousel-slide.active {
+                    opacity: 1;
+                    z-index: 2;
+                }
+
+            .carousel-bg {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                animation: zoomEffect 10s infinite alternate;
+            }
+            @@keyframes zoomEffect {
+                from {
+                    transform: scale(1);
+                }
+
+                to {
+                    transform: scale(1.1);
+                }
+            }
+
+            .overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(rgba(0,0,0,0.3), rgba(60, 76, 163, 0.8));
+                z-index: 3;
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 4;
+                max-width: 900px;
+                text-align: center;
+                color: #fff;
+            }
+
+            .slider-control {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                background: rgba(255,255,255,0.2);
+                border: 1px solid rgba(255,255,255,0.5);
+                color: white;
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                cursor: pointer;
+                z-index: 10;
+                font-size: 1.2rem;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+                .slider-control:hover {
+                    background: var(--accent-color);
+                    border-color: var(--accent-color);
+                }
+
+            .prev-btn {
+                right: 30px;
+            }
+
+            .next-btn {
+                left: 30px;
+            }
+
+            header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: var(--header-height);
+                z-index: 1000;
+                transition: var(--transition);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 5%;
+                background: transparent;
+                color: #fff;
+            }
+
+                header.scrolled {
+                    background: var(--header-bg);
+                    color: var(--header-text);
+                    box-shadow: var(--shadow);
+                    height: 70px;
+                }
+
+            .logo img {
+                height: 60px;
+                width: auto;
+                transition: var(--transition);
+            }
+
+            header.scrolled .logo img {
+                height: 45px;
+            }
+
+            .nav-menu {
+                display: flex;
+                gap: 2rem;
+                list-style: none;
+            }
+
+            .nav-link {
+                text-decoration: none;
+                color: inherit;
+                font-weight: 500;
+                position: relative;
+                padding: 5px 0;
+                font-size: 1.05rem;
+                transition: var(--transition);
+            }
+
+                .nav-link::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    right: 0;
+                    width: 0;
+                    height: 2px;
+                    background-color: var(--accent-color);
+                    transition: var(--transition);
+                }
+
+                .nav-link:hover::after, .nav-link.active::after {
+                    width: 100%;
+                }
+
+            .btn-header {
+                background-color: var(--accent-color);
+                color: #fff;
+                padding: 0.6rem 1.5rem;
+                border-radius: 30px;
+                font-weight: bold;
+                transition: var(--transition);
+                border: 2px solid var(--accent-color);
+            }
+
+                .btn-header:hover {
+                    background-color: transparent;
+                    color: var(--accent-color);
+                }
+
+            header.scrolled .btn-header {
+                background-color: var(--primary-color);
+                border-color: var(--primary-color);
+                color: #fff;
+            }
+
+                header.scrolled .btn-header:hover {
+                    color: var(--primary-color);
+                }
+
+            .burger {
+                display: none;
+                cursor: pointer;
+                font-size: 1.5rem;
+                color: inherit;
+            }
+
+            .settings-panel {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .icon-btn, .lang-btn-toggle {
+                background: rgba(255,255,255,0.2);
+                border: 1px solid rgba(255,255,255,0.4);
+                padding: 8px 15px;
+                border-radius: 30px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                color: inherit;
+                transition: var(--transition);
+                font-weight: 600;
+                font-size: 0.9rem;
+            }
+
+            header.scrolled .icon-btn, header.scrolled .lang-btn-toggle {
+                background: var(--section-bg);
+                border-color: var(--border-color);
+                color: var(--text-color);
+            }
+
+            .icon-btn:hover, .lang-btn-toggle:hover {
+                background: var(--accent-color);
+                color: #fff;
+                border-color: var(--accent-color);
+            }
+
+            /* =========================================
+                       4. SECTIONS (About, Services, Why Us, Contact)
+                       ========================================= */
+            section {
+                min-height: 100vh;
+                padding: 100px 0;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+            }
+
+            /* About */
+            #about {
+                background-color: var(--bg-color);
+            }
+
+            .about-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+                align-items: center;
+            }
+
+            .about-img {
+                width: 100%;
+                border-radius: 20px;
+                box-shadow: 20px 20px 0 var(--primary-color);
+            }
+
+            .stats-row {
+                display: flex;
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+
+            .stat-box {
+                text-align: center;
+                padding: 1.5rem;
+                background: var(--section-bg);
+                border-radius: 10px;
+                flex: 1;
+                border: 1px solid var(--border-color);
+                transition: var(--transition);
+            }
+
+                .stat-box:hover {
+                    transform: translateY(-5px);
+                    box-shadow: var(--shadow);
+                }
+
+            .stat-number {
+                display: block;
+                font-size: 2.5rem;
+                font-weight: 900;
+                color: var(--primary-color);
+            }
+
+            .stat-icon {
+                font-size: 2rem;
+                color: var(--accent-color);
+                margin-bottom: 10px;
+                display: block;
+            }
+
+            /* Services */
+            #services {
+                background-color: var(--section-bg);
+                align-items: flex-start;
+                padding-top: 120px;
+            }
+
+            .services-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 2rem;
+                margin-top: 3rem;
+            }
+
+            .service-card {
+                background: var(--card-bg);
+                padding: 2.5rem;
+                border-radius: 15px;
+                box-shadow: var(--shadow);
+                transition: var(--transition);
+                border-bottom: 4px solid transparent;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+
+                .service-card:hover {
+                    transform: translateY(-15px);
+                    border-bottom: 4px solid var(--accent-color);
+                }
+
+            .service-icon {
+                font-size: 3rem;
+                color: var(--primary-color);
+                margin-bottom: 1.5rem;
+            }
+
+            .service-card h3 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                color: var(--text-color);
+            }
+
+            .service-list {
+                list-style: none;
+                margin-top: auto;
+            }
+
+                .service-list li {
+                    margin-bottom: 0.8rem;
+                    padding-right: 1.5rem;
+                    position: relative;
+                    font-size: 0.95rem;
+                    color: var(--text-color);
+                }
+
+            [dir="ltr"] .service-list li {
+                padding-right: 0;
+                padding-left: 1.5rem;
+            }
+
+            .service-list li::before {
+                content: '✓';
+                position: absolute;
+                right: 0;
+                color: var(--accent-color);
+                font-weight: bold;
+            }
+
+            [dir="ltr"] .service-list li::before {
+                right: auto;
+                left: 0;
+            }
+
+            /* Why Us - Improved Visuals */
+            #why-us {
+                background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+                color: #fff;
+                position: relative;
+            }
+                /* إضافة خلفية انماط خفيفة */
+                #why-us::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%);
+                    pointer-events: none;
+                }
+
+            .features-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 2rem;
+                margin-top: 3rem;
+                position: relative;
+                z-index: 2;
+            }
+
+            .feature-item {
+                background: rgba(255,255,255,0.1);
+                backdrop-filter: blur(10px);
+                padding: 2rem;
+                border-radius: 15px;
+                text-align: center;
+                border: 1px solid rgba(255,255,255,0.2);
+                transition: var(--transition);
+            }
+
+                .feature-item:hover {
+                    background: rgba(255,255,255,0.2);
+                    transform: translateY(-10px);
+                }
+
+                .feature-item i {
+                    font-size: 3rem;
+                    color: var(--accent-color);
+                    margin-bottom: 1rem;
+                    display: inline-block;
+                }
+
+            /* Contact & Form */
+            #contact {
+                background-color: var(--bg-color);
+            }
+
+            .contact-wrapper {
+                display: grid;
+                grid-template-columns: 1fr 1.2fr;
+                gap: 0;
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: var(--shadow);
+            }
+
+            .contact-info {
+                background: var(--primary-color);
+                color: #fff;
+                padding: 3rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .info-box {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                margin-bottom: 1.5rem;
+            }
+
+                .info-box i {
+                    width: 40px;
+                    height: 40px;
+                    background: rgba(255,255,255,0.2);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+            .contact-form {
+                padding: 3rem;
+                background: var(--card-bg);
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-control {
+                width: 100%;
+                padding: 1rem;
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                font-family: inherit;
+                background: var(--bg-color);
+                color: var(--text-color);
+                transition: var(--transition);
+            }
+
+                .form-control:focus {
+                    outline: none;
+                    border-color: var(--primary-color);
+                    box-shadow: 0 0 0 3px rgba(60, 76, 163, 0.1);
+                }
+
+            /* Testimonials Section (New) */
+            #testimonials {
+                background-color: var(--section-bg);
+                text-align: center;
+            }
+
+            .testimonial-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 2rem;
+                margin-top: 3rem;
+            }
+
+            .testimonial-card {
+                background: var(--card-bg);
+                padding: 2rem;
+                border-radius: 15px;
+                box-shadow: var(--shadow);
+                text-align: right;
+                position: relative;
+            }
+
+            [dir="ltr"] .testimonial-card {
+                text-align: left;
+            }
+
+            .testimonial-quote {
+                font-style: italic;
+                color: #666;
+                margin-bottom: 1.5rem;
+            }
+
+            .testimonial-author {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .author-avatar {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+
+            .author-name h5 {
+                color: var(--primary-color);
+                margin-bottom: 2px;
+            }
+
+            .author-name span {
+                font-size: 0.8rem;
+                color: #888;
+            }
+
+            /* WhatsApp Float Button (New) */
+            .whatsapp-float {
+                position: fixed;
+                bottom: 30px;
+                left: 30px; /* LTR positions */
+                background-color: var(--whatsapp-color);
+                color: #FFF;
+                border-radius: 50px;
+                text-align: center;
+                font-size: 30px;
+                box-shadow: 2px 2px 3px #999;
+                z-index: 100;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 60px;
+                height: 60px;
+                transition: var(--transition);
+            }
+
+            [dir="rtl"] .whatsapp-float {
+                left: auto;
+                right: 30px;
+            }
+            /* RTL Flip */
+            .whatsapp-float:hover {
+                transform: scale(1.1);
+                box-shadow: 0 0 10px var(--whatsapp-color);
+            }
+
+            /* Success Modal (New) */
+            .modal-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.6);
+                z-index: 2000;
+                display: none;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .modal-box {
+                background: var(--card-bg);
+                padding: 2rem;
+                border-radius: 15px;
+                text-align: center;
+                max-width: 400px;
+                width: 90%;
+                box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+                animation: popIn 0.3s ease;
+            }
+
+            @@keyframes popIn {
+                from {
+                    transform: scale(0.8);
+                    opacity: 0;
+                }
+
+                to {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+            }
+
+            .modal-icon {
+                font-size: 4rem;
+                color: var(--bright-green);
+                margin-bottom: 1rem;
+                display: block;
+            }
+
+            .close-modal {
+                margin-top: 1.5rem;
+                padding: 0.5rem 2rem;
+                border: none;
+                background: var(--primary-color);
+                color: white;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            /* Footer */
+            footer {
+                background-color: var(--footer-bg);
+                color: var(--footer-text);
+                padding: 4rem 0 1rem;
+                font-size: 0.95rem;
+                transition: background-color 0.3s, color 0.3s;
+            }
+
+            .footer-grid {
+                display: grid;
+                grid-template-columns: 1.5fr 1fr 1fr 1fr;
+                gap: 2rem;
+                margin-bottom: 3rem;
+            }
+
+            .footer-about img {
+                margin-bottom: 1rem;
+                border-radius: 50%;
+                background: var(--bg-color);
+                padding: 5px;
+            }
+
+            .footer-col h4 {
+                color: #fff;
+                font-size: 1.2rem;
+                margin-bottom: 1.5rem;
+                position: relative;
+            }
+
+                .footer-col h4::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -8px;
+                    right: 0;
+                    width: 40px;
+                    height: 2px;
+                    background: var(--accent-color);
+                }
+
+            [dir="ltr"] .footer-col h4::after {
+                right: auto;
+                left: 0;
+            }
+
+            .footer-links li {
+                margin-bottom: 0.8rem;
+            }
+
+            .footer-links a {
+                color: var(--footer-text);
+                transition: var(--transition);
+            }
+
+                .footer-links a:hover {
+                    color: var(--accent-color);
+                    padding-right: 5px;
+                }
+
+            [dir="ltr"] .footer-links a:hover {
+                padding-right: 0;
+                padding-left: 5px;
+            }
+
+            .social-icons a {
+                display: inline-flex;
+                width: 35px;
+                height: 35px;
+                background: rgba(255,255,255,0.1);
+                color: #fff;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+                margin: 0 5px;
+                transition: var(--transition);
+            }
+
+            [dir="rtl"] .social-icons a {
+                margin-left: 10px;
+                margin-right: 0;
+            }
+
+            .social-icons a:hover {
+                background: var(--accent-color);
+                transform: translateY(-3px);
+            }
+
+            .footer-bottom {
+                border-top: 1px solid rgba(255,255,255,0.1);
+                padding-top: 1.5rem;
+                text-align: center;
+            }
+
+            /* Responsive */
+            @@media (max-width: 992px) {
+                .about-grid, .contact-wrapper, .footer-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .hero-title {
+                    font-size: 3rem;
+                }
+
+                .contact-wrapper {
+                    border-radius: 0;
+                }
+            }
+            @@media (max-width: 768px) {
+                .nav-menu {
+                    position: fixed;
+                    top: 0;
+                    right: -100%;
+                    width: 70%;
+                    height: 100vh;
+                    background: var(--header-bg);
+                    flex-direction: column;
+                    justify-content: center;
+                    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+                    transition: var(--transition);
+                    color: var(--text-color);
+                }
+
+                    .nav-menu.active {
+                        right: 0;
+                    }
+
+                .nav-link {
+                    font-size: 1.2rem;
+                    color: var(--text-color) !important;
+                }
+
+                .burger {
+                    display: block;
+                    z-index: 1001;
+                }
+            }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="main-header">
+        <div class="logo">
+            <img src="https://z-cdn-media.chatglm.cn/files/8fcd22b4-3af4-4ea0-abe6-83ad57ce4504.png?auth_key=1880123402-fc11662f6cca45f185f9764390f12fbb-0-52844468b21d750bae3c30b856e1c59b" alt="Tanwir Logo">
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link" data-i18n="nav_home">الرئيسية</a></li>
+            <li><a href="#about" class="nav-link" data-i18n="nav_about">من نحن</a></li>
+            <li><a href="#services" class="nav-link" data-i18n="nav_services">خدماتنا</a></li>
+            <li><a href="#why-us" class="nav-link" data-i18n="nav_why">لماذا نحن</a></li>
+            <li><a href="#testimonials" class="nav-link" data-i18n="nav_reviews">آراء العملاء</a></li>
+            <li><a href="#contact" class="btn-header" data-i18n="nav_contact">اتصل بنا</a></li>
+        </ul>
+
+        <div class="settings-panel">
+            <!-- Theme Toggle -->
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle Dark Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <!-- Language Toggle -->
+            <button class="lang-btn-toggle" id="lang-toggle" aria-label="Switch Language">
+                <i class="fas fa-globe"></i> <span id="lang-text">English</span>
+            </button>
+
+            <div class="burger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO CAROUSEL -->
+    <section id="home">
+        <!-- Slide 1 -->
+        <div class="carousel-slide active">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2021&auto=format&fit=crop" class="carousel-bg" alt="Travel">
+            <div class="overlay"></div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop" class="carousel-bg" alt="Plane">
+            <div class="overlay"></div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="carousel-slide">
+            <img src="https://images.unsplash.com/photo-1524813686514-a57563d77965?q=80&w=2070&auto=format&fit=crop" class="carousel-bg" alt="UAE">
+            <div class="overlay"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content reveal">
+                <span class="section-subtitle" data-i18n="hero_sub">مكتب تنوير للسفر والسياحة</span>
+                <h1 class="hero-title" data-i18n="hero_title">شريككم الاستراتيجي لخدمات السفر ومتابعة المعاملات</h1>
+                <p class="hero-desc" data-i18n="hero_desc">نقدم حلولاً متكاملة لتخليص المعاملات الحكومية وحجز الرحلات السياحية بأعلى معايير الاحترافية والسرعة.</p>
+                <a href="#services" class="btn-main btn-primary" data-i18n="hero_btn">اكتشف خدماتنا</a>
+            </div>
+        </div>
+
+        <button class="slider-control prev-btn" onclick="moveSlide(1)" aria-label="Next Slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-control next-btn" onclick="moveSlide(-1)" aria-label="Previous Slide"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="reveal">
+                    <span class="section-subtitle" data-i18n="about_sub">من نحن</span>
+                    <h2 class="section-title" data-i18n="about_title">التميز في خدمتكم هو شعارنا</h2>
+                    <p style="margin-bottom: 1rem; line-height: 1.8;" data-i18n="about_p1">
+                        في مكتب تنوير، ندرك أن الوقت والالتزام هما أساس نجاح الأعمال وراحة الأفراد. تميزنا كمكتب رائد ومتخصص في تقديم حلول السفر المتكاملة، وتخليص ومتابعة كافة المعاملات الحكومية والخاصة للشركات والأفراد داخل دولة الإمارات العربية المتحدة.
+                    </p>
+                    <p style="line-height: 1.8;" data-i18n="about_p2">
+                        نعمل باحترافية عالية وسرعة فائقة، مع متابعة دقيقة ومستمرة لكافة الإجراءات والقوانين المحدثة، لنوفر على عملائنا الوقت والجهد ونضمن سير أعمالهم بسلاسة وأمان.
+                    </p>
+
+                    <div class="stats-row">
+                        <div class="stat-box">
+                            <i class="fas fa-award stat-icon"></i>
+                            <span class="stat-number">+10</span>
+                            <span data-i18n="stat_exp">سنوات خبرة</span>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-users stat-icon"></i>
+                            <span class="stat-number">+5000</span>
+                            <span data-i18n="stat_clients">عميل سعيد</span>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-clock stat-icon"></i>
+                            <span class="stat-number">100%</span>
+                            <span data-i18n="stat_commit">التزام بالمواعيد</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-img-wrapper reveal">
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2070&auto=format&fit=crop" loading="lazy" alt="Team" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="section-subtitle" data-i18n="services_sub">ماذا نقدم لك؟</span>
+                <h2 class="section-title" data-i18n="services_title">خدماتنا المتميزة</h2>
+                <p style="max-width: 600px; margin: 0 auto; color: var(--text-color); opacity: 0.8;" data-i18n="services_desc">حلول شاملة تغطي كافة احتياجاتكم الحكومية والسياحية بأسلوب احترافي</p>
+            </div>
+
+            <div class="services-container">
+                <!-- Service 1 -->
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-file-signature"></i></div>
+                    <h3 data-i18n="serv1_title">تخليص المعاملات الحكومية</h3>
+                    <ul class="service-list">
+                        <li data-i18n="serv1_li1">خدمات الشركات ورجال الأعمال (تسهيل).</li>
+                        <li data-i18n="serv1_li2">العمالة المساعدة (تدبير) ومجتمع الأعمال.</li>
+                        <li data-i18n="serv1_li3">الهوية، الجنسية، الجمارك، وأمن المنافذ.</li>
+                        <li data-i18n="serv1_li4">خدمات وزارة الداخلية والمرور والتراخيص.</li>
+                        <li data-i18n="serv1_li5">توثيق الشهادات والمستندات الرسمية.</li>
+                        <li data-i18n="serv1_li6">إصدار وتجديد الرخص التجارية.</li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-passport"></i></div>
+                    <h3 data-i18n="serv2_title">التأشيرات والزيارات الدولية</h3>
+                    <ul class="service-list">
+                        <li data-i18n="serv2_li1">تأشيرات الأشقاء السودانيين (الإمارات وعمان).</li>
+                        <li data-i18n="serv2_li2">تأشيرات المملكة العربية السعودية (مقيمين/عائلات).</li>
+                        <li data-i18n="serv2_li3">تأشيرات دولية (المغرب، إثيوبيا، جنوب السودان).</li>
+                        <li data-i18n="serv2_li4">تأشيرات العبور البري للأشقاء اليمنيين.</li>
+                    </ul>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card reveal">
+                    <div class="service-icon"><i class="fas fa-plane-departure"></i></div>
+                    <h3 data-i18n="serv3_title">السفر والسياحة</h3>
+                    <ul class="service-list">
+                        <li data-i18n="serv3_li1">حجوزات الطيران والفنادق العالمية.</li>
+                        <li data-i18n="serv3_li2">باقات وعروض شهر العسل (أفضل الأسعار).</li>
+                        <li data-i18n="serv3_li3">تنظيم رحلات الحج والعمرة الميسرة.</li>
+                        <li data-i18n="serv3_li4">خطط سياحية متكاملة لجميع دول العالم.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US SECTION -->
+    <section id="why-us">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title" style="color:#fff;" data-i18n="why_title">لماذا تختار مكتب تنوير؟</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item reveal">
+                    <i class="fas fa-layer-group"></i>
+                    <h3 data-i18n="why_feat1_title">خدمات شاملة</h3>
+                    <p data-i18n="why_feat1_desc">وجهة واحدة تضمن لك إنجاز معاملاتك الحكومية وتخطيط رحلاتك السياحية بنجاح.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <i class="fas fa-user-tie"></i>
+                    <h3 data-i18n="why_feat2_title">فريق محترف</h3>
+                    <p data-i18n="why_feat2_desc">خبراء متمكنون يضمنون أعلى مستويات الجودة والالتزام والموثوقية.</p>
+                </div>
+                <div class="feature-item reveal">
+                    <i class="fas fa-wallet"></i>
+                    <h3 data-i18n="why_feat3_title">أسعار تنافسية</h3>
+                    <p data-i18n="why_feat3_desc">حلول ذكية واقتصادية تناسب متطلبات الأفراد والشركات.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION (NEW) -->
+    <section id="testimonials">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-subtitle" data-i18n="testi_sub">آراء العملاء</span>
+                <h2 class="section-title" data-i18n="testi_title">ماذا يقول عملاؤنا؟</h2>
+            </div>
+
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"خدمة ممتازة وسريعة في إنهاء معاملات الإقامة. فريق العمل محترف للغاية وشامل."</p>
+                    <div class="testimonial-author">
+                        <img src="https://i.pravatar.cc/150?img=12" class="author-avatar" alt="Client">
+                        <div class="author-name">
+                            <h5>أحمد محمد</h5>
+                            <span data-i18n="client_bus">رجل أعمال</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"أفضل باقات شهر العسل حجزناها معهم. الأسعار كانت تنافسية والتنظيم رائع."</p>
+                    <div class="testimonial-author">
+                        <img src="https://i.pravatar.cc/150?img=5" class="author-avatar" alt="Client">
+                        <div class="author-name">
+                            <h5>سارة علي</h5>
+                            <span data-i18n="client_tour">سائحة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal">
+                    <p class="testimonial-quote">"تعامل راقي واحترافية عالية في تخليص معاملات الشركة. أنصح الجميع بالتعامل معهم."</p>
+                    <div class="testimonial-author">
+                        <img src="https://i.pravatar.cc/150?img=60" class="author-avatar" alt="Client">
+                        <div class="author-name">
+                            <h5>خالد سالم</h5>
+                            <span data-i18n="client_mgr">مدير شركة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-wrapper reveal">
+                <div class="contact-info">
+                    <div>
+                        <span class="section-subtitle" style="color: var(--accent-color);" data-i18n="contact_sub">تواصل معنا</span>
+                        <h2 style="font-size: 2rem; margin-bottom: 2rem;" data-i18n="contact_title">يسعدنا خدمتك</h2>
+
+                        <div class="info-box">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4 data-i18n="contact_addr_label">العنوان</h4>
+                                <p dir="ltr">UAE, Al Ain - City Center - Sultan Bin Zayed St</p>
+                                <p data-i18n="contact_addr_ar">دولة الإمارات العربية المتحدة، العين - وسط المدينة - شارع سلطان بن زايد</p>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4 data-i18n="contact_phone_label">الهاتف</h4>
+                                <p dir="ltr">03 736 0315</p>
+                                <p dir="ltr">055 480 2877</p>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4 data-i18n="contact_email_label">البريد الإلكتروني</h4>
+                                <p dir="ltr">info@tanwir-travel.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary-color);" data-i18n="contact_form_title">أرسل استفسارك</h3>
+                    <!-- ملاحظة: لجعل النموذج يعمل فعلياً، استخدم Formspree أو EmailJS -->
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" data-i18n-ph="contact_ph_name" placeholder="الاسم الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" data-i18n-ph="contact_ph_phone" placeholder="رقم الهاتف" required>
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control">
+                                <option value="" data-i18n="contact_select_def">نوع الخدمة</option>
+                                <option data-i18n="contact_opt1">تخليص معاملات</option>
+                                <option data-i18n="contact_opt2">تأشيرات</option>
+                                <option data-i18n="contact_opt3">سفر وسياحة</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" rows="4" data-i18n-ph="contact_ph_msg" placeholder="تفاصيل الرسالة" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-main btn-primary" style="width: 100%; border:none;" data-i18n="contact_btn">إرسال</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/971554802877" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SUCCESS MODAL -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-box">
+            <i class="fas fa-check-circle modal-icon"></i>
+            <h3 data-i18n="modal_title" style="margin-bottom: 10px;">تم الإرسال بنجاح</h3>
+            <p data-i18n="modal_desc">شكراً لتواصلك معنا! سنقوم بالرد عليك في أقرب وقت.</p>
+            <button class="close-modal" onclick="closeModal()">حسناً</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <img src="https://z-cdn-media.chatglm.cn/files/8fcd22b4-3af4-4ea0-abe6-83ad57ce4504.png?auth_key=1880123402-fc11662f6cca45f185f9764390f12fbb-0-52844468b21d750bae3c30b856e1c59b" loading="lazy" width="80" alt="Logo">
+                    <p style="line-height: 1.8;" data-i18n="footer_desc">شريككم الموثوق لجميع الخدمات الحكومية والسفر والطباعة. نعمل بشغف لتقديم الأفضل لعملائنا في دولة الإمارات.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer_links_title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-i18n="nav_home">الرئيسية</a></li>
+                        <li><a href="#about" data-i18n="nav_about">من نحن</a></li>
+                        <li><a href="#services" data-i18n="nav_services">الخدمات</a></li>
+                        <li><a href="#contact" data-i18n="nav_contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer_services_title">خدماتنا</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" data-i18n="footer_serv1">تأشيرات وإقامة</a></li>
+                        <li><a href="#" data-i18n="footer_serv2">طباعة وترجمة</a></li>
+                        <li><a href="#" data-i18n="footer_serv3">تأسيس شركات</a></li>
+                        <li><a href="#" data-i18n="footer_serv4">خدمات التأمين</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 data-i18n="footer_social_title">تابعنا</h4>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/971554802877" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <h4 data-i18n="footer_hours_title">ساعات العمل</h4>
+                        <p data-i18n="footer_hours_days">السبت - الخميس</p>
+                        <p>9:00 AM - 9:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer_copy">&copy; <span id="year"></span> مكتب تنوير للسفر والسياحة ومتابعة المعاملات. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+            // ================= TRANSLATION DICTIONARY =================
+            const translations = {
+                ar: {
+                    nav_home: "الرئيسية", nav_about: "من نحن", nav_services: "خدماتنا", nav_why: "لماذا نحن", nav_reviews: "آراء العملاء", nav_contact: "اتصل بنا",
+                    hero_sub: "مكتب تنوير للسفر والسياحة",
+                    hero_title: "شريككم الاستراتيجي لخدمات السفر ومتابعة المعاملات",
+                    hero_desc: "نقدم حلولاً متكاملة لتخليص المعاملات الحكومية وحجز الرحلات السياحية بأعلى معايير الاحترافية والسرعة.",
+                    hero_btn: "اكتشف خدماتنا",
+                    about_sub: "من نحن", about_title: "التميز في خدمتكم هو شعارنا",
+                    about_p1: "في مكتب تنوير، ندرك أن الوقت والالتزام هما أساس نجاح الأعمال وراحة الأفراد. تميزنا كمكتب رائد ومتخصص في تقديم حلول السفر المتكاملة، وتخليص ومتابعة كافة المعاملات الحكومية والخاصة للشركات والأفراد داخل دولة الإمارات العربية المتحدة.",
+                    about_p2: "نعمل باحترافية عالية وسرعة فائقة، مع متابعة دقيقة ومستمرة لكافة الإجراءات والقوانين المحدثة، لنوفر على عملائنا الوقت والجهد ونضمن سير أعمالهم بسلاسة وأمان.",
+                    stat_exp: "سنوات خبرة", stat_clients: "عميل سعيد", stat_commit: "التزام بالمواعيد",
+                    services_sub: "ماذا نقدم لك؟", services_title: "خدماتنا المتميزة",
+                    services_desc: "حلول شاملة تغطي كافة احتياجاتكم الحكومية والسياحية بأسلوب احترافي",
+                    serv1_title: "تخليص المعاملات الحكومية",
+                    serv1_li1: "خدمات الشركات ورجال الأعمال (تسهيل).", serv1_li2: "العمالة المساعدة (تدبير) ومجتمع الأعمال.", serv1_li3: "الهوية، الجنسية، الجمارك، وأمن المنافذ.", serv1_li4: "خدمات وزارة الداخلية والمرور والتراخيص.", serv1_li5: "توثيق الشهادات والمستندات الرسمية.", serv1_li6: "إصدار وتجديد الرخص التجارية.",
+                    serv2_title: "التأشيرات والزيارات الدولية",
+                    serv2_li1: "تأشيرات الأشقاء السودانيين (الإمارات وعمان).", serv2_li2: "تأشيرات المملكة العربية السعودية (مقيمين/عائلات).", serv2_li3: "تأشيرات دولية (المغرب، إثيوبيا، جنوب السودان).", serv2_li4: "تأشيرات العبور البري للأشقاء اليمنيين.",
+                    serv3_title: "السفر والسياحة",
+                    serv3_li1: "حجوزات الطيران والفنادق العالمية.", serv3_li2: "باقات وعروض شهر العسل (أفضل الأسعار).", serv3_li3: "تنظيم رحلات الحج والعمرة الميسرة.", serv3_li4: "خطط سياحية متكاملة لجميع دول العالم.",
+                    why_title: "لماذا تختار مكتب تنوير؟",
+                    why_feat1_title: "خدمات شاملة", why_feat1_desc: "وجهة واحدة تضمن لك إنجاز معاملاتك الحكومية وتخطيط رحلاتك السياحية بنجاح.",
+                    why_feat2_title: "فريق محترف", why_feat2_desc: "خبراء متمكنون يضمنون أعلى مستويات الجودة والالتزام والموثوقية.",
+                    why_feat3_title: "أسعار تنافسية", why_feat3_desc: "حلول ذكية واقتصادية تناسب متطلبات الأفراد والشركات.",
+                    testi_sub: "آراء العملاء", testi_title: "ماذا يقول عملاؤنا؟",
+                    client_bus: "رجل أعمال", client_tour: "سائحة", client_mgr: "مدير شركة",
+                    contact_sub: "تواصل معنا", contact_title: "يسعدنا خدمتك",
+                    contact_addr_label: "العنوان", contact_addr_ar: "دولة الإمارات العربية المتحدة، العين - وسط المدينة - شارع سلطان بن زايد",
+                    contact_phone_label: "الهاتف", contact_email_label: "البريد الإلكتروني",
+                    contact_form_title: "أرسل استفسارك",
+                    contact_ph_name: "الاسم الكامل", contact_ph_phone: "رقم الهاتف", contact_ph_msg: "تفاصيل الرسالة",
+                    contact_select_def: "نوع الخدمة", contact_opt1: "تخليص معاملات", contact_opt2: "تأشيرات", contact_opt3: "سفر وسياحة",
+                    contact_btn: "إرسال",
+                    modal_title: "تم الإرسال بنجاح", modal_desc: "شكراً لتواصلك معنا! سنقوم بالرد عليك في أقرب وقت.",
+                    footer_desc: "شريككم الموثوق لجميع الخدمات الحكومية والسفر والطباعة. نعمل بشغف لتقديم الأفضل لعملائنا في دولة الإمارات.",
+                    footer_links_title: "روابط سريعة", footer_services_title: "خدماتنا", footer_social_title: "تابعنا", footer_hours_title: "ساعات العمل",
+                    footer_serv1: "تأشيرات وإقامة", footer_serv2: "طباعة وترجمة", footer_serv3: "تأسيس شركات", footer_serv4: "خدمات التأمين",
+                    footer_hours_days: "السبت - الخميس", footer_copy: "© مكتب تنوير للسفر والسياحة ومتابعة المعاملات. جميع الحقوق محفوظة."
+                },
+                en: {
+                    nav_home: "Home", nav_about: "About Us", nav_services: "Services", nav_why: "Why Us", nav_reviews: "Reviews", nav_contact: "Contact",
+                    hero_sub: "Tanwir Travel & Tourism",
+                    hero_title: "Your Strategic Partner for Travel & Government Services",
+                    hero_desc: "We provide integrated solutions for government transaction clearing and tourism bookings with the highest standards of professionalism and speed.",
+                    hero_btn: "Discover Services",
+                    about_sub: "About Us", about_title: "Excellence is Our Motto",
+                    about_p1: "At Tanwir, we recognize that time and commitment are the basis for business success and individual comfort. We excel as a leading office specialized in providing integrated travel solutions, clearing, and following up on all government and private transactions for companies and individuals within the UAE.",
+                    about_p2: "We work with high professionalism and great speed, with precise and continuous follow-up on all procedures and updated laws, saving our clients time and effort and ensuring their business runs smoothly and safely.",
+                    stat_exp: "Years Experience", stat_clients: "Happy Clients", stat_commit: "Commitment",
+                    services_sub: "What We Offer?", services_title: "Our Premium Services",
+                    services_desc: "Comprehensive solutions covering all your governmental and tourism needs in a professional style",
+                    serv1_title: "Government Transactions Clearing",
+                    serv1_li1: "Corporate & Business Services (Tashil).", serv1_li2: "Domestic Helper & Farm Labor (Tadbeer).", serv1_li3: "Identity, Citizenship, Customs, & Ports Security.", serv1_li4: "Ministry of Interior, Traffic, & Licensing Services.", serv1_li5: "Attestation of certificates & official documents.", serv1_li6: "Issuance, renewal, amendment & cancellation of trade licenses.",
+                    serv2_title: "International Visits & Visas",
+                    serv2_li1: "Sudanese Brothers (UAE & Oman Visas).", serv2_li2: "Saudi Arabia (Residents & Family Visits).", serv2_li3: "International Visas (Morocco, Ethiopia, South Sudan).", serv2_li4: "Land Transit Visas for Yemeni Brothers.",
+                    serv3_title: "Travel & Tourism",
+                    serv3_li1: "Global Flight & Hotel Bookings.", serv3_li2: "Honeymoon Packages (Best Prices).", serv3_li3: "Organizing Hajj & Umrah Trips.", serv3_li4: "Integrated tourism plans for all countries.",
+                    why_title: "Why Choose Tanwir?",
+                    why_feat1_title: "Comprehensive Services", why_feat1_desc: "One stop ensuring your government transactions and tourism planning succeed.",
+                    why_feat2_title: "Professional Team", why_feat2_desc: "Competent experts ensuring the highest levels of quality, commitment, and reliability.",
+                    why_feat3_title: "Competitive Prices", why_feat3_desc: "Smart and economical solutions suitable for individuals and companies.",
+                    testi_sub: "Client Reviews", testi_title: "What Our Clients Say?",
+                    client_bus: "Business Owner", client_tour: "Tourist", client_mgr: "Company Manager",
+                    contact_sub: "Contact Us", contact_title: "We Are Happy To Serve You",
+                    contact_addr_label: "Address", contact_addr_ar: "UAE, Al Ain - City Center - Sultan Bin Zayed St",
+                    contact_phone_label: "Phone", contact_email_label: "Email",
+                    contact_form_title: "Send Inquiry",
+                    contact_ph_name: "Full Name", contact_ph_phone: "Phone Number", contact_ph_msg: "Message Details",
+                    contact_select_def: "Service Type", contact_opt1: "Clearing", contact_opt2: "Visas", contact_opt3: "Travel",
+                    contact_btn: "Send",
+                    modal_title: "Sent Successfully", modal_desc: "Thank you for contacting us! We will reply as soon as possible.",
+                    footer_desc: "Your trusted partner for all government, travel, and typing services. We work passionately to provide the best for our clients in the UAE.",
+                    footer_links_title: "Quick Links", footer_services_title: "Our Services", footer_social_title: "Follow Us", footer_hours_title: "Working Hours",
+                    footer_serv1: "Visas & Residency", footer_serv2: "Typing & Translation", footer_serv3: "Company Formation", footer_serv4: "Insurance Services",
+                    footer_hours_days: "Sat - Thu", footer_copy: "© Tanwir Travel & Tourism. All Rights Reserved."
+                }
+            };
+
+            // ================= LOGIC =================
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            const header = document.getElementById('main-header');
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const burger = document.querySelector('.burger');
+            const navMenu = document.querySelector('.nav-menu');
+            const langBtn = document.getElementById('lang-toggle');
+            const langText = document.getElementById('lang-text');
+            const modal = document.getElementById('successModal');
+
+            // 1. Scroll Spy & Dynamic Header
+            window.addEventListener('scroll', () => {
+                let current = '';
+                const scrollY = window.scrollY;
+
+                if (scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 300)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // 2. Scroll Reveal
+            function reveal() {
+                var reveals = document.querySelectorAll(".reveal");
+                var windowHeight = window.innerHeight;
+                var elementVisible = 150;
+                for (var i = 0; i < reveals.length; i++) {
+                    var elementTop = reveals[i].getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+            window.addEventListener("scroll", reveal);
+            reveal();
+
+            // 3. Mobile Menu
+            burger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // 4. Dark Mode
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = themeToggle.querySelector('i');
+            const html = document.documentElement;
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+                themeIcon.className = newTheme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            });
+
+            // 5. Language Switcher & Translation
+            let currentLang = 'ar';
+            langBtn.addEventListener('click', () => {
+                currentLang = currentLang === 'ar' ? 'en' : 'ar';
+                updateLanguage(currentLang);
+            });
+
+            function updateLanguage(lang) {
+                const html = document.documentElement;
+                const body = document.body;
+
+                if (lang === 'en') {
+                    html.setAttribute('dir', 'ltr');
+                    html.setAttribute('lang', 'en');
+                    body.classList.add('lang-en');
+                    langText.textContent = "العربية";
+                } else {
+                    html.setAttribute('dir', 'rtl');
+                    html.setAttribute('lang', 'ar');
+                    body.classList.remove('lang-en');
+                    langText.textContent = "English";
+                }
+
+                const elements = document.querySelectorAll('[data-i18n]');
+                elements.forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (translations[lang][key]) {
+                        el.innerText = translations[lang][key];
+                    }
+                });
+
+                const inputs = document.querySelectorAll('[data-i18n-ph]');
+                inputs.forEach(el => {
+                    const key = el.getAttribute('data-i18n-ph');
+                    if (translations[lang][key]) {
+                        el.setAttribute('placeholder', translations[lang][key]);
+                    }
+                });
+            }
+
+            // 6. Carousel Logic + Accessibility (Keyboard)
+            let slideIndex = 0;
+            const slides = document.querySelectorAll('.carousel-slide');
+
+            function moveSlide(n) {
+                slides[slideIndex].classList.remove('active');
+                slideIndex = (slideIndex + n + slides.length) % slides.length;
+                slides[slideIndex].classList.add('active');
+            }
+
+            setInterval(() => { moveSlide(1); }, 5000);
+
+            document.addEventListener('keydown', (e) => {
+                // Keyboard support for carousel
+                if (e.key === 'ArrowLeft') moveSlide(1); // RTL Logic
+                if (e.key === 'ArrowRight') moveSlide(-1);
+            });
+
+            // 7. Form Handling (Modal) instead of Alert
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                // هنا يمكنك إضافة كود Formspree للإرسال الفعلي
+                // e.target.submit();
+                modal.style.display = 'flex';
+                this.reset();
+            });
+
+            function closeModal() {
+                modal.style.display = 'none';
+            }
+
+            // Close modal when clicking outside
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    closeModal();
+                }
+            }
+    </script>
+</body>
+</html>

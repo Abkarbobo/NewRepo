@@ -1,0 +1,151 @@
+﻿@model TanwirWebsite.Models.Service
+@{
+    ViewData["Title"] = "تعديل الخدمة";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i> @TempData["Success"]
+    </div>
+}
+
+<!-- تعديل بيانات الخدمة -->
+<div class="admin-form-card" style="margin-bottom:25px;">
+    <h5 style="margin-bottom:25px; color:#333;">
+        <i class="fas fa-edit" style="color:#f37242;"></i> تعديل بيانات الخدمة
+    </h5>
+
+    <form method="post" action="/Dashboard/EditService">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@Model.Id">
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>عنوان الخدمة (عربي) *</label>
+                <input type="text" name="TitleAr"
+                       class="form-control-admin"
+                       value="@Model.TitleAr" required>
+            </div>
+            <div class="form-group-admin">
+                <label>عنوان الخدمة (إنجليزي) *</label>
+                <input type="text" name="TitleEn"
+                       class="form-control-admin"
+                       value="@Model.TitleEn" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>الوصف (عربي)</label>
+                <textarea name="DescriptionAr"
+                          class="form-control-admin" rows="3">@Model.DescriptionAr</textarea>
+            </div>
+            <div class="form-group-admin">
+                <label>الوصف (إنجليزي)</label>
+                <textarea name="DescriptionEn"
+                          class="form-control-admin" rows="3">@Model.DescriptionEn</textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>الأيقونة</label>
+                <input type="text" name="Icon"
+                       class="form-control-admin"
+                       value="@Model.Icon">
+            </div>
+            <div class="form-group-admin">
+                <label>ترتيب العرض</label>
+                <input type="number" name="DisplayOrder"
+                       class="form-control-admin"
+                       value="@Model.DisplayOrder">
+            </div>
+        </div>
+
+        <div class="form-group-admin">
+            <label>
+                <input type="checkbox" name="IsActive" value="true"
+                @(Model.IsActive ? "checked" : "")>
+                &nbsp; إظهار الخدمة في الموقع
+            </label>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+            <button type="submit" class="btn-admin btn-primary-admin">
+                <i class="fas fa-save"></i> حفظ التعديلات
+            </button>
+            <a href="/Dashboard/Services" class="btn-admin btn-danger">
+                <i class="fas fa-times"></i> إلغاء
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- إدارة بنود الخدمة -->
+<div class="admin-table-card">
+    <div class="table-header">
+        <h5><i class="fas fa-list" style="color:#f37242;"></i> بنود الخدمة</h5>
+    </div>
+
+    <!-- إضافة بند جديد -->
+    <div style="padding:20px; border-bottom:1px solid #f0f0f0;">
+        <form method="post" action="/Dashboard/AddServiceItem"
+              style="display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end;">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="serviceId" value="@Model.Id">
+            <div>
+                <label style="font-size:0.85rem; font-weight:600; color:#444;">
+                    البند (عربي)
+                </label>
+                <input type="text" name="textAr"
+                       class="form-control-admin"
+                       placeholder="مثال: خدمات الشركات" required>
+            </div>
+            <div>
+                <label style="font-size:0.85rem; font-weight:600; color:#444;">
+                    البند (إنجليزي)
+                </label>
+                <input type="text" name="textEn"
+                       class="form-control-admin"
+                       placeholder="Example: Corporate Services" required>
+            </div>
+            <button type="submit" class="btn-admin btn-primary-admin">
+                <i class="fas fa-plus"></i> إضافة
+            </button>
+        </form>
+    </div>
+
+    <!-- قائمة البنود -->
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>البند (عربي)</th>
+                <th>البند (إنجليزي)</th>
+                <th>حذف</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items.OrderBy(i => i.DisplayOrder))
+            {
+                <tr>
+                    <td>@item.DisplayOrder</td>
+                    <td>@item.TextAr</td>
+                    <td>@item.TextEn</td>
+                    <td>
+                        <form method="post" action="/Dashboard/DeleteServiceItem">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@item.Id">
+                            <input type="hidden" name="serviceId" value="@Model.Id">
+                            <button class="btn-admin btn-danger btn-sm"
+                                    onclick="return confirm('حذف هذا البند؟')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

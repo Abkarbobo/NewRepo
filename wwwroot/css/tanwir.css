@@ -1,0 +1,117 @@
+﻿:root {
+    --primary-color: #3c4ca3;
+    --primary-dark: #2a3a8a;
+    --accent-color: #f37242;
+    --text-color: #333333;
+    --bg-color: #ffffff;
+    --section-bg: #f9fbfd;
+    --header-bg: #ffffff;
+    --header-text: #060b08;
+    --footer-bg: #060b08;
+    --footer-text: #bbbbbb;
+    --card-bg: #ffffff;
+    --border-color: #dddddd;
+    --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    --header-height: 80px;
+    --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --whatsapp-color: #25d366;
+}
+
+[data-theme="dark"] {
+    --primary-color: #5a6ad1;
+    --accent-color: #ff8c5a;
+    --text-color: #e0e0e0;
+    --bg-color: #121212;
+    --section-bg: #1e1e1e;
+    --header-bg: #1a1a1a;
+    --header-text: #ffffff;
+    --footer-bg: #050505;
+    --card-bg: #252525;
+    --border-color: #333333;
+    --shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
+}
+
+    body.lang-en {
+        font-family: 'Poppins', sans-serif;
+    }
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--section-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent-color);
+    }
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+}
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+    color: var(--text-color);
+}
+
+.section-subtitle {
+    color: var(--accent-color);
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.btn-main {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+    text-decoration: none;
+    font-weight: bold;
+    border: 2px solid var(--accent-color);
+}
+
+.btn-primary {

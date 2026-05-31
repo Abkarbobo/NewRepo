@@ -1,0 +1,58 @@
+﻿@model List<TanwirWebsite.Models.ContactMessage>
+@{
+    ViewData["Title"] = "الرسائل الواردة";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i> @TempData["Success"]
+    </div>
+}
+
+<!-- إحصائيات سريعة -->
+<div class="stat-cards" style="margin-bottom:25px;">
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="fas fa-envelope"></i>
+        </div>
+        <div class="stat-info">
+            <h3>@Model.Count</h3>
+            <p>إجمالي الرسائل</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="stat-info">
+            <h3>@Model.Count(m => !m.IsRead)</h3>
+            <p>رسائل جديدة</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fas fa-check-double"></i>
+        </div>
+        <div class="stat-info">
+            <h3>@Model.Count(m => m.IsRead)</h3>
+            <p>رسائل مقروءة</p>
+        </div>
+    </div>
+</div>
+
+<!-- جدول الرسائل -->
+<div class="admin-table-card">
+    <div class="table-header">
+        <h5>
+            <i class="fas fa-envelope" style="color:#f37242;"></i>
+            الرسائل الواردة
+        </h5>
+        <!-- فلتر -->
+        <div style="display:flex; gap:10px;">
+            <a href="/Dashboard/Messages"
+               class="btn-admin btn-primary-admin btn-sm">
+                الكل (@Model.Count)
+            </a>
+            <a href="/Dashboard/Messages?filter=new"
+               class="btn-admin btn-success btn-sm">

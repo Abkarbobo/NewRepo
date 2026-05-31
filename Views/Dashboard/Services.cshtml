@@ -1,0 +1,76 @@
+﻿@model List<TanwirWebsite.Models.Service>
+@{
+    ViewData["Title"] = "إدارة الخدمات";
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        <i class="fas fa-check-circle"></i> @TempData["Success"]
+    </div>
+}
+
+<div class="admin-table-card">
+    <div class="table-header">
+        <h5><i class="fas fa-concierge-bell" style="color:#f37242;"></i> الخدمات</h5>
+        <a href="/Dashboard/CreateService" class="btn-admin btn-primary-admin">
+            <i class="fas fa-plus"></i> إضافة خدمة
+        </a>
+    </div>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>الأيقونة</th>
+                <th>الخدمة (عربي)</th>
+                <th>الخدمة (إنجليزي)</th>
+                <th>عدد البنود</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var service in Model)
+            {
+                <tr>
+                    <td>@service.DisplayOrder</td>
+                    <td>
+                        <i class="@service.Icon"
+                           style="font-size:1.5rem; color:#3c4ca3;"></i>
+                    </td>
+                    <td><strong>@service.TitleAr</strong></td>
+                    <td>@service.TitleEn</td>
+                    <td>
+                        <span class="badge badge-new">
+                            @service.Items.Count بند
+                        </span>
+                    </td>
+                    <td>
+                        @if (service.IsActive)
+                        {
+                            <span class="badge badge-new">ظاهر</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-read">مخفي</span>
+                        }
+                    </td>
+                    <td style="display:flex; gap:8px;">
+                        <a href="/Dashboard/EditService/@service.Id"
+                           class="btn-admin btn-success btn-sm">
+                            <i class="fas fa-edit"></i> تعديل
+                        </a>
+                        <form method="post" action="/Dashboard/DeleteService">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@service.Id">
+                            <button class="btn-admin btn-danger btn-sm"
+                                    onclick="return confirm('هل أنت متأكد من حذف هذه الخدمة؟')">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

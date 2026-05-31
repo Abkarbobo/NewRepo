@@ -1,0 +1,169 @@
+﻿@{
+    ViewData["Title"] = "تسجيل الدخول";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - مكتب تنوير</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', sans-serif;
+                background: linear-gradient(135deg, #1a1a2e, #16213e, #3c4ca3);
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .login-card {
+                background: #fff;
+                border-radius: 20px;
+                padding: 3rem;
+                width: 100%;
+                max-width: 420px;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                text-align: center;
+            }
+
+            .login-logo {
+                width: 80px;
+                height: 80px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #3c4ca3, #f37242);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 1.5rem;
+                font-size: 2rem;
+                color: #fff;
+            }
+
+            .login-title {
+                font-size: 1.5rem;
+                font-weight: 800;
+                color: #333;
+                margin-bottom: 5px;
+            }
+
+            .login-sub {
+                color: #888;
+                font-size: 0.9rem;
+                margin-bottom: 2rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.2rem;
+                text-align: right;
+            }
+
+                .form-group label {
+                    display: block;
+                    margin-bottom: 6px;
+                    font-weight: 600;
+                    color: #444;
+                    font-size: 0.9rem;
+                }
+
+                .form-group input {
+                    width: 100%;
+                    padding: 12px 15px;
+                    border: 1px solid #e0e0e0;
+                    border-radius: 10px;
+                    font-size: 0.95rem;
+                    transition: all 0.3s;
+                    font-family: inherit;
+                    direction: ltr;
+                    text-align: left;
+                }
+
+                    .form-group input:focus {
+                        outline: none;
+                        border-color: #3c4ca3;
+                        box-shadow: 0 0 0 3px rgba(60,76,163,0.1);
+                    }
+
+            .btn-login {
+                width: 100%;
+                padding: 13px;
+                background: linear-gradient(135deg, #3c4ca3, #f37242);
+                color: #fff;
+                border: none;
+                border-radius: 10px;
+                font-size: 1rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.3s;
+                margin-top: 10px;
+            }
+
+                .btn-login:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 10px 20px rgba(60,76,163,0.3);
+                }
+
+            .error-msg {
+                background: #fee2e2;
+                color: #dc2626;
+                padding: 10px;
+                border-radius: 8px;
+                margin-bottom: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .back-link {
+                margin-top: 1.5rem;
+            }
+
+                .back-link a {
+                    color: #3c4ca3;
+                    text-decoration: none;
+                    font-size: 0.9rem;
+                }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-logo">
+            <i class="fas fa-compass"></i>
+        </div>
+        <h2 class="login-title">مكتب تنوير</h2>
+        <p class="login-sub">لوحة التحكم الإدارية</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error-msg">
+                <i class="fas fa-exclamation-circle"></i> @ViewBag.Error
+            </div>
+        }
+
+        <form method="post" action="/Account/Login">
+            @Html.AntiForgeryToken()
+            <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" name="email" placeholder="admin@tanwir.com" required>
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-login">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </button>
+        </form>
+
+        <div class="back-link">
+            <a href="/"><i class="fas fa-arrow-right"></i> العودة للموقع</a>
+        </div>
+    </div>
+</body>
+</html>

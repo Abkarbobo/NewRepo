@@ -1,0 +1,76 @@
+﻿@model TanwirWebsite.Models.Service
+@{
+    ViewData["Title"] = "إضافة خدمة جديدة";
+}
+
+<div class="admin-form-card">
+    <h5 style="margin-bottom:25px; color:#333;">
+        <i class="fas fa-plus" style="color:#f37242;"></i> إضافة خدمة جديدة
+    </h5>
+
+    <form method="post" action="/Dashboard/CreateService">
+        @Html.AntiForgeryToken()
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>عنوان الخدمة (عربي) *</label>
+                <input type="text" name="TitleAr"
+                       class="form-control-admin"
+                       placeholder="مثال: تخليص المعاملات الحكومية" required>
+            </div>
+            <div class="form-group-admin">
+                <label>عنوان الخدمة (إنجليزي) *</label>
+                <input type="text" name="TitleEn"
+                       class="form-control-admin"
+                       placeholder="Example: Government Transactions" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>الوصف (عربي) *</label>
+                <textarea name="DescriptionAr" class="form-control-admin"
+                          rows="3" placeholder="وصف مختصر للخدمة"></textarea>
+            </div>
+            <div class="form-group-admin">
+                <label>الوصف (إنجليزي) *</label>
+                <textarea name="DescriptionEn" class="form-control-admin"
+                          rows="3" placeholder="Short description"></textarea>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group-admin">
+                <label>الأيقونة (Font Awesome class)</label>
+                <input type="text" name="Icon"
+                       class="form-control-admin"
+                       placeholder="fas fa-file-signature">
+                <small style="color:#888; margin-top:5px; display:block;">
+                    ابحث عن الأيقونة في
+                    <a href="https://fontawesome.com/icons" target="_blank">fontawesome.com</a>
+                </small>
+            </div>
+            <div class="form-group-admin">
+                <label>ترتيب العرض</label>
+                <input type="number" name="DisplayOrder"
+                       class="form-control-admin" value="1" min="1">
+            </div>
+        </div>
+
+        <div class="form-group-admin">
+            <label>
+                <input type="checkbox" name="IsActive" value="true" checked>
+                &nbsp; إظهار الخدمة في الموقع
+            </label>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:10px;">
+            <button type="submit" class="btn-admin btn-primary-admin">
+                <i class="fas fa-save"></i> حفظ الخدمة
+            </button>
+            <a href="/Dashboard/Services" class="btn-admin btn-danger">
+                <i class="fas fa-times"></i> إلغاء
+            </a>
+        </div>
+    </form>
+</div>
